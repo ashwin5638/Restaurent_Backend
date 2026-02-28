@@ -1,0 +1,16 @@
+CREATE TABLE users (
+    id Integer Primary Key AutoIncrement,
+    name Text Not Null,
+    email Text Unique Not Null,
+    number Integer,
+    created_at Timestamp Default Current_Timestamp
+)
+
+CREATE TABLE orders (
+    id Integer Primary Key AutoIncrement,
+    user_id Integer References users(id),
+    dish_name Text Not Null,
+   quantity Integer Not Null,
+   order_date Timestamp Default Current_Timestamp
+)
+
