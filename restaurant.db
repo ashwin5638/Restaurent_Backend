@@ -14,3 +14,12 @@ CREATE TABLE orders (
    order_date Timestamp Default Current_Timestamp
 )
 
+CREATE TABLE bookings (
+    id Integer Primary Key Auto_Increment,
+    user_id Integer Not Null,
+    booking_date Date Not Null,
+    booking_time Time Not Null,
+    guests Integer Not Null,
+    created_at Timestamp Default Current_Timestamp,
+    Foreign Key (user_id) References users(id)
+)
