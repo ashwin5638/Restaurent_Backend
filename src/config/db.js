@@ -6,7 +6,8 @@ const db = Mysql.createPool(process.env.DATABASE_URL)
 db.getConnection((err, connection) => {
   if (err) {
     console.error("TiDB connection failed:", err)
-    process.exit(1)
+    console.warn('Server will continue without database-dependent routes until DB is reachable.')
+    return
   }
   console.log("TiDB connected successfully")
 
